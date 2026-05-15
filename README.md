@@ -1,73 +1,97 @@
-# React + TypeScript + Vite
+# 💊 Farmácia Compartilhada
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma de doação de medicamentos onde pessoas podem cadastrar remédios parados para que outras possam utilizá-los gratuitamente.
+Projeto Final do Bloco 03 desenvolvido para o Bootcamp Generation Brasil 
 
-Currently, two official plugins are available:
+## 🚀 Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [React Router DOM](https://reactrouter.com/)
+- [Axios](https://axios-http.com/)
 
-## React Compiler
+## 📁 Estrutura do projeto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── models/
+│   ├── Categoria.ts
+│   └── Produto.ts
+├── services/
+│   └── Service.ts
+├── pages/
+│   ├── Home.tsx
+│   ├── ListaCategorias.tsx
+│   └── ListaProdutos.tsx
+└── components/
+    ├── navbar/
+    │   └── Navbar.tsx
+    ├── footer/
+    │   └── Footer.tsx
+    ├── categorias/
+    │   ├── CardCategoria.tsx
+    │   ├── FormCategoria.tsx
+    │   └── DeleteCategoria.tsx
+    └── produtos/
+        ├── CardProduto.tsx
+        ├── FormProduto.tsx
+        └── DeleteProduto.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🔗 Backend
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+A aplicação consome uma API REST hospedada em:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+https://farmacia-a6n2.onrender.com
+```
+
+Documentação disponível em `/swagger`.
+
+### Endpoints utilizados
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/categorias` | Listar todas as categorias |
+| POST | `/categorias` | Cadastrar categoria |
+| PUT | `/categorias` | Atualizar categoria |
+| DELETE | `/categorias/:id` | Deletar categoria |
+| GET | `/produtos` | Listar todos os produtos |
+| POST | `/produtos` | Cadastrar produto |
+| PUT | `/produtos` | Atualizar produto |
+| DELETE | `/produtos/:id` | Deletar produto |
+
+## 📌 Rotas do frontend
+
+| Rota | Descrição |
+|------|-----------|
+| `/` | Página inicial |
+| `/categorias` | Listar categorias |
+| `/categorias/nova` | Cadastrar categoria |
+| `/categorias/editar/:id` | Editar categoria |
+| `/categorias/deletar/:id` | Deletar categoria |
+| `/produtos` | Listar todos os produtos |
+| `/produtos?categoria=:id` | Listar produtos por categoria |
+| `/produtos/novo?categoria=:id` | Cadastrar produto em uma categoria |
+| `/produtos/editar/:id` | Editar produto |
+| `/produtos/deletar/:id` | Deletar produto |
+
+## ▶️ Como rodar
+
+```bash
+# Instalar dependências
+npm install
+
+# Rodar em desenvolvimento
+npm run dev
+```
+
+## 💡 Funcionalidades
+
+- Listagem de categorias de medicamentos
+- Cadastro, edição e remoção de categorias
+- Listagem de produtos por categoria
+- Cadastro, edição e remoção de produtos
+- Filtro de produtos por categoria via URL
+- Navegação entre páginas com React Router DOM
