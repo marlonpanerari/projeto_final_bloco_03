@@ -21,7 +21,7 @@ function ListaCategorias() {
 
                 <div className="flex justify-between items-center mb-6">
                     <h2 className="text-2xl font-medium">Categorias de Produtos</h2>
-                    <h3>Verifique se a categoria para cadastrar o seu produto já existe, se não cadastre uma categoria referente.</h3>
+                    <h3>Verifique se a categoria para cadastrar a sua doação já existe, se não cadastre uma categoria referente.</h3>
                     <Link to="/categorias/nova">
                         <button className="bg-[#1D9E75] text-white px-4 py-2 rounded-lg text-sm font-medium border-none cursor-pointer">
                             + Nova categoria
