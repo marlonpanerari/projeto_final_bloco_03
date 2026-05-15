@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Home() {
     return (
         <div className="flex justify-center">
@@ -17,9 +19,21 @@ function Home() {
                         Doe seus medicamentos parados para que outra pessoa possa sobreviver.
                     </p>
 
-                    <button className="flex items-center gap-2 bg-[#1D9E75] text-white px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer border-none">
-                        🤝 Começar doação
-                    </button>
+                    <div className="flex items-center gap-6 text-sm text-gray-600">
+
+                        <Link to="/produtos">
+                            <button className="bg-[#E1F5EE] text-[#0F6E56] px-4 py-2 rounded-lg font-medium text-sm cursor-pointer border-none">
+                                💊 Produtos disponíveis
+                            </button>
+                        </Link>
+
+                        <Link to="/categorias">
+                            <button className="bg-[#1D9E75] text-white px-4 py-2 rounded-lg font-medium text-sm cursor-pointer border-none">
+                                🤝 Começar doação
+                            </button>
+                        </Link>
+
+                    </div>
                 </div>
 
                 <div className="flex justify-center">
