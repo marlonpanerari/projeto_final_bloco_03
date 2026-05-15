@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
-import type Categoria from "../../models/Categoria"
-import { buscar } from "../../services/Service"
-import CardCategoria from "../../components/categorias/CardCategoria"
+import type Categoria from "../models/Categoria"
+import { buscar } from "../services/Service"
+import CardCategoria from "../components/categorias/CardCategoria"
 import { Link } from "react-router-dom"
 
 function ListaCategorias() {

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
-import type Produto from "../../models/Produto"
-import { buscar } from "../../services/Service"
-import CardProduto from "../../components/produtos/CardProduto"
+import type Produto from "../models/Produto"
+import { buscar } from "../services/Service"
+import CardProduto from "../components/produtos/CardProduto"
 
 function ListaProdutos() {
     const [produtos, setProdutos] = useState<Produto[]>([])
